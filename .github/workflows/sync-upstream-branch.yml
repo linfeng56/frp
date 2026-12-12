@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   sync-master:
@@ -47,6 +46,9 @@ jobs:
   update-dev-branch:
     needs: sync-master
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      workflows: write
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
