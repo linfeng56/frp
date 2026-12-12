@@ -32,7 +32,8 @@ jobs:
 
       - name: Reset Master to Upstream
         run: |
-          git checkout master
+          git switch --track origin/master
+          # git checkout master
           # 检查是否有独立提交，如果有则跳过强制重置，防止丢失代码
           # 这里假设我们已经按照策略将自定义代码移到了 dev-custom 分支
           # 因此 master 分支可以安全地重置
